@@ -6,7 +6,7 @@ async function summarize(transcript) {
 
   const text = String(transcript || "").trim();
   if (!text) {
-    throw new Error("transcript is empty — capture captions before summarizing");
+    throw new Error("transcript is empty - capture captions before summarizing");
   }
 
   // Keep prompts bounded so long meetings do not blow the context window.
