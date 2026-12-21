@@ -4,6 +4,8 @@ const express = require("express");
 const { summarize } = require("./summarizer");
 const { sendSummary } = require("./emailService");
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 const app = express();
 app.use(express.json({ limit: "1mb" }));
 
@@ -18,8 +20,8 @@ app.post("/api/summarize", async (req, res) => {
     res.status(400).json({ error: "transcript is required" });
     return;
   }
-  if (!to || !to.includes("@")) {
-    res.status(400).json({ error: "to email is required" });
+  if (!EMAIL_PATTERN.test(to)) {
+    res.status(400).json({ error: "a valid to email is required" });
     return;
   }
 
