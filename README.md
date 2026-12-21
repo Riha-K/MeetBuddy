@@ -35,6 +35,8 @@ SMTP_USER=your_smtp_username
 SMTP_PASS=your_smtp_password
 ```
 
+Optional settings: `OPENAI_MODEL` (default `gpt-4o-mini`), `SMTP_FROM` (defaults to `SMTP_USER`), `PORT` (default 3001), and `SUMMARY_MAX_CHARS` (default 24000; longer transcripts are truncated before the summary).
+
 The API listens on `http://127.0.0.1:3001`. `server/.env` is listed in `.gitignore`.
 
 - `GET /health` - server is up
