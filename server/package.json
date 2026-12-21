@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "MeetBuddy summary and email API",
   "private": true,
+  "engines": {
+    "node": ">=18"
+  },
   "main": "index.js",
   "scripts": {
     "start": "node index.js"
