@@ -42,6 +42,16 @@ The API listens on `http://127.0.0.1:3001`. `server/.env` is listed in `.gitigno
 - `GET /health` - server is up
 - `POST /api/summarize` - body `{ "transcript", "to" }`, returns the summary after the mail is sent
 
+Try it without the extension:
+
+```bash
+curl -X POST http://127.0.0.1:3001/api/summarize \
+  -H "Content-Type: application/json" \
+  -d '{"transcript": "Asha: ship the demo Friday. Ravi: I will book the room.", "to": "you@example.com"}'
+```
+
+A missing transcript or an invalid `to` address returns `400` with an `error` message.
+
 ## Extension
 
 1. Open `chrome://extensions/`
