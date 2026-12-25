@@ -85,6 +85,12 @@ server/             # summary and email API
 | Email not received | Confirm SMTP host/user/pass and that the “to” address in the popup is correct. |
 | Wrong Meet tab | Open the popup while the Google Meet tab is focused. |
 
+## Limits
+
+- Request bodies are capped at 1 MB.
+- Transcripts longer than `SUMMARY_MAX_CHARS` (24000 by default) are truncated before they go to OpenAI, so very long meetings are summarized from the start of the transcript.
+- The OpenAI call gives up after `OPENAI_TIMEOUT_MS` (60000 by default) and the API returns a `500` with the error.
+
 Privacy note: the extension never uses the microphone. It only reads caption text already shown on the page and sends that text to your local server.
 
 <!-- refreshed: 2026-11-02 -->
