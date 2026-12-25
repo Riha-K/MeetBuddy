@@ -31,8 +31,10 @@ async function summarize(transcript) {
     "- Keep the whole summary under about 400 words.",
   ].join("\n");
 
+  const timeoutMs = Number(process.env.OPENAI_TIMEOUT_MS || 60000);
   const response = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
+    signal: AbortSignal.timeout(timeoutMs),
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
