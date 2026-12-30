@@ -52,6 +52,10 @@ curl -X POST http://127.0.0.1:3001/api/summarize \
 
 A missing transcript or an invalid `to` address returns `400` with an `error` message.
 
+Run `npm run dev` instead of `npm start` to restart the server automatically when a file changes (Node 18.11 or newer).
+
+Unknown routes return `{ "error": "not found" }` with status 404.
+
 ## Extension
 
 1. Open `chrome://extensions/`
