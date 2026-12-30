@@ -34,6 +34,10 @@ app.post("/api/summarize", async (req, res) => {
   }
 });
 
+app.use((_req, res) => {
+  res.status(404).json({ error: "not found" });
+});
+
 if (require.main === module) {
   const port = Number(process.env.PORT || 3001);
   app.listen(port, "127.0.0.1", () => {
